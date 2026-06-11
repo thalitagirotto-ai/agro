@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agro</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap');
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --verde-campo:   #2D5016;
+      --verde-medio:   #4A7C2F;
+      --verde-claro:   #7FB069;
+      --terra:         #C4843A;
+      --palha:         #F5EDD6;
+      --branco:        #FDFAF4;
+      --cinza-texto:   #3B3228;
+      --borda:         #D6C9A8;
+    }
+
+    html, body {
+      min-height: 100%;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--branco);
+      color: var(--cinza-texto);
+      line-height: 1.6;
+    }
+
+    /* ── CABEÇALHO ── */
+    header {
+      background-color: var(--verde-campo);
+      padding: 48px 24px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 60px,
+        rgba(255,255,255,0.03) 60px,
+        rgba(255,255,255,0.03) 61px
+      );
+      pointer-events: none;
+    }
+
+    header .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--verde-claro);
+      margin-bottom: 10px;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(52px, 10vw, 96px);
+      color: var(--palha);
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    header .subtitulo {
+      margin-top: 14px;
+      font-size: 15px;
+      color: rgba(245,237,214,0.65);
+      font-weight: 400;
+    }
+
+    /* ── LINHA DIVISÓRIA ── */
+    .divisor {
+      height: 5px;
+      background: linear-gradient(90deg, var(--verde-medio), var(--terra), var(--verde-claro));
+    }
+
+    /* ── CONTAINER ── */
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+    }
+
+    .intro {
+      background-color: var(--palha);
+      border-left: 4px solid var(--terra);
+      padding: 18px 22px;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 48px;
+      font-size: 14px;
+      color: var(--cinza-texto);
+    }
+
+    /* ── FORMULÁRIO ── */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .campo-numero {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--terra);
+    }
+
+    label {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--verde-campo);
+      line-height: 1.4;
+    }
+
+    label .dica {
+      display: block;
+      font-size: 13px;
+      font-weight: 400;
+      color: #7A6E5C;
+      margin-top: 3px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      color: var(--cinza-texto);
+      background: #fff;
+      border: 1.5px solid var(--borda);
+      border-radius: 6px;
+      padding: 12px 14px;
+      width: 100%;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--verde-medio);
+      box-shadow: 0 0 0 3px rgba(74, 124, 47, 0.15);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    /* Múltipla escolha */
+    .opcoes {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opcao {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      background: #fff;
+      border: 1.5px solid var(--borda);
+      border-radius: 6px;
+      padding: 12px 16px;
+      transition: border-color 0.2s, background 0.2s;
+      user-select: none;
+    }
+
+    .opcao:has(input:checked) {
+      border-color: var(--verde-medio);
+      background: #F0F7EB;
+    }
+
+    .opcao:hover {
+      border-color: var(--verde-claro);
+    }
+
+    .opcao input[type="radio"],
+    .opcao input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--verde-medio);
+      flex-shrink: 0;
+    }
+
+    .opcao span {
+      font-size: 14px;
+      color: var(--cinza-texto);
+    }
+
+    /* ── BOTÃO ── */
+    .btn-enviar {
+      margin-top: 8px;
+      background-color: var(--verde-campo);
+      color: var(--palha);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 16px 40px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      align-self: flex-start;
+      transition: background-color 0.2s, transform 0.15s;
+    }
+
+    .btn-enviar:hover {
+      background-color: var(--verde-medio);
+    }
+
+    .btn-enviar:active {
+      transform: scale(0.98);
+    }
+
+    /* ── RODAPÉ ── */
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 12px;
+      color: #A89880;
+      border-top: 1px solid var(--borda);
+    }
+
+    /* ── RESPONSIVO ── */
+    @media (max-width: 480px) {
+      .btn-enviar {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <p class="eyebrow">Pesquisa de campo</p>
+    <h1>Agro</h1>
+    <p class="subtitulo">Entendendo o produtor rural brasileiro</p>
+  </header>
+  <div class="divisor"></div>
+
+  <main>
+    <p class="intro">
+      Responda às perguntas abaixo com base na sua realidade e experiência no campo.
+      Suas respostas nos ajudam a entender melhor o setor agropecuário.
+    </p>
+
+    <form onsubmit="handleSubmit(event)">
+
+      <!-- Pergunta 1 — múltipla escolha (radio) -->
+      <div class="campo">
+        <span class="campo-numero">Pergunta 01</span>
+        <label>Qual é o principal tipo de atividade da sua propriedade?</label>
+        <div class="opcoes">
+          <label class="opcao">
+            <input type="radio" name="atividade" value="agricultura" required />
+            <span>Agricultura (lavouras)</span>
+          </label>
+          <label class="opcao">
+            <input type="radio" name="atividade" value="pecuaria" />
+            <span>Pecuária (bovinos, suínos, aves)</span>
+          </label>
+          <label class="opcao">
+            <input type="radio" name="atividade" value="mista" />
+            <span>Mista (agricultura + pecuária)</span>
+          </label>
+          <label class="opcao">
+            <input type="radio" name="atividade" value="extrativismo" />
+            <span>Extrativismo / silvicultura</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Pergunta 2 — múltipla escolha (checkbox) -->
+      <div class="campo">
+        <span class="campo-numero">Pergunta 02</span>
+        <label>
+          Quais tecnologias você já utiliza na propriedade?
+          <span class="dica">Selecione todas que se aplicam.</span>
+        </label>
+        <div class="opcoes">
+          <label class="opcao">
+            <input type="checkbox" name="tecnologia" value="drones" />
+            <span>Drones para monitoramento</span>
+          </label>
+          <label class="opcao">
+            <input type="checkbox" name="tecnologia" value="irrigacao" />
+            <span>Irrigação automatizada</span>
+          </label>
+          <label class="opcao">
+            <input type="checkbox" name="tecnologia" value="gps" />
+            <span>Maquinário com GPS/piloto automático</span>
+          </label>
+          <label class="opcao">
+            <input type="checkbox" name="tecnologia" value="app" />
+            <span>Aplicativos de gestão rural</span>
+          </label>
+          <label class="opcao">
+            <input type="checkbox" name="tecnologia" value="nenhuma" />
+            <span>Nenhuma das acima</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Pergunta 3 — select -->
+      <div class="campo">
+        <span class="campo-numero">Pergunta 03</span>
+        <label for="tamanho">Qual é o tamanho aproximado da sua propriedade?</label>
+        <select id="tamanho" name="tamanho" required>
+          <option value="" disabled selected>Selecione uma faixa…</option>
+          <option value="ate10">Até 10 hectares (pequena)</option>
+          <option value="10a100">10 a 100 hectares (média)</option>
+          <option value="100a500">100 a 500 hectares (grande)</option>
+          <option value="mais500">Mais de 500 hectares</option>
+        </select>
+      </div>
+
+      <!-- Pergunta 4 — texto curto -->
+      <div class="campo">
+        <span class="campo-numero">Pergunta 04</span>
+        <label for="cultura">
+          Qual é a principal cultura ou produto que você comercializa?
+          <span class="dica">Ex.: soja, milho, café, leite, gado de corte…</span>
+        </label>
+        <input
+          type="text"
+          id="cultura"
+          name="cultura"
+          placeholder="Digite aqui"
+          required
+        />
+      </div>
+
+      <!-- Pergunta 5 — texto longo -->
+      <div class="campo">
+        <span class="campo-numero">Pergunta 05</span>
+        <label for="desafio">
+          Qual é o maior desafio que você enfrenta atualmente no campo?
+          <span class="dica">Pode ser climático, econômico, logístico, de mão de obra, etc.</span>
+        </label>
+        <textarea
+          id="desafio"
+          name="desafio"
+          placeholder="Descreva com suas palavras…"
+          required
+        ></textarea>
+      </div>
+
+      <button type="submit" class="btn-enviar">Enviar respostas</button>
+
+    </form>
+  </main>
+
+  <footer>
+    &copy; 2026 Agro — Pesquisa de campo
+  </footer>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.btn-enviar');
+      btn.textContent = 'Respostas enviadas ✓';
+      btn.style.backgroundColor = '#4A7C2F';
+      btn.disabled = true;
+    }
+  </script>
+
+</body>
+</html>
